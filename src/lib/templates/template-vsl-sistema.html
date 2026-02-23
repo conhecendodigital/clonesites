@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{NOME_PRODUTO}} | {{NOME_CRIADOR}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --preto: #0f0f0f;
+            --branco: #ffffff;
+            --cinza-fundo: #f7f7f7;
+            --cinza-card: #efefef;
+            --cinza-texto: #555555;
+            --cinza-borda: #e0e0e0;
+            --destaque: #e63946;
+            --destaque-hover: #c1121f;
+            --fonte: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte);
+            background: var(--branco);
+            color: var(--preto);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #eee;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--destaque);
+        }
+
+        /* ── TIPOGRAFIA ── */
+        h1 {
+            font-size: clamp(24px, 5vw, 46px);
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(20px, 3.5vw, 34px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: clamp(16px, 2.5vw, 22px);
+            font-weight: 700;
+        }
+
+        p {
+            font-size: clamp(15px, 2vw, 17px);
+            color: var(--cinza-texto);
+            line-height: 1.75;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── CTA ── */
+        .btn-cta {
+            display: inline-block;
+            background: var(--destaque);
+            color: #fff;
+            font-size: clamp(14px, 2vw, 17px);
+            font-weight: 900;
+            padding: 20px 44px;
+            border-radius: 6px;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 6px 28px rgba(230, 57, 70, 0.35);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-cta:hover {
+            background: var(--destaque-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(230, 57, 70, 0.45);
+        }
+
+        .btn-cta.grande {
+            font-size: clamp(15px, 2.5vw, 19px);
+            padding: 22px 52px;
+        }
+
+        .divisor {
+            width: 100%;
+            height: 1px;
+            background: var(--cinza-borda);
+        }
+
+        /* ── LOGO ── */
+        #logo-bar {
+            background: var(--branco);
+            padding: 20px 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--cinza-borda);
+        }
+
+        .logo-texto {
+            font-size: clamp(18px, 3vw, 26px);
+            font-weight: 900;
+            color: var(--preto);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-texto span {
+            color: var(--destaque);
+        }
+
+        /* ── HERO ── */
+        #hero {
+            background: var(--preto);
+            padding: 64px 0 52px;
+            text-align: center;
+        }
+
+        #hero h1 {
+            color: var(--branco);
+            margin-bottom: 20px;
+        }
+
+        #hero h1 span {
+            color: var(--destaque);
+        }
+
+        #hero .sub {
+            font-size: clamp(15px, 2vw, 18px);
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* VÍDEO VSL — 16:9 */
+        .vsl-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #111;
+            border: 2px solid #222;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .vsl-container iframe,
+        .vsl-container video {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .vsl-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .vsl-placeholder span {
+            font-size: 13px;
+        }
+
+        .play-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        /* ── DOR — MÉTRICAS NEGATIVAS ── */
+        #dor {
+            background: var(--cinza-fundo);
+            padding: 72px 0;
+        }
+
+        #dor h2 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        #dor .intro-dor {
+            font-size: clamp(15px, 2vw, 17px);
+            color: var(--cinza-texto);
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* CARDS DE MÉTRICA NEGATIVA */
+        .metricas-negativas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 480px) {
+            .metricas-negativas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metrica-card {
+            background: var(--branco);
+            border: 1px solid var(--cinza-borda);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metrica-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #dc2626;
+        }
+
+        .metrica-valor {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 900;
+            color: #dc2626;
+            line-height: 1;
+            display: block;
+        }
+
+        .metrica-seta {
+            font-size: 20px;
+            color: #dc2626;
+            margin: 4px 0;
+            display: block;
+        }
+
+        .metrica-label {
+            font-size: 13px;
+            color: var(--cinza-texto);
+            line-height: 1.4;
+        }
+
+        .foto-placeholder {
+            width: 100%;
+            max-width: 400px;
+            height: 280px;
+            background: var(--cinza-card);
+            border-radius: 16px;
+            margin: 0 auto 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* ── TRAVAMENTO — O QUE ESTÁ ERRADO ── */
+        #travamento {
+            background: var(--branco);
+            padding: 72px 0;
+        }
+
+        .travamento-box {
+            background: var(--cinza-fundo);
+            border-left: 4px solid var(--destaque);
+            border-radius: 0 12px 12px 0;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+        }
+
+        .travamento-box p {
+            font-size: clamp(15px, 2vw, 17px);
+            color: var(--preto);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* ── HISTÓRIA — ANOS ── */
+        #historia {
+            background: var(--cinza-fundo);
+            padding: 72px 0;
+        }
+
+        .historia-anos {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .anos-numero {
+            font-size: clamp(48px, 8vw, 80px);
+            font-weight: 900;
+            color: var(--cinza-card);
+            line-height: 1;
+            min-width: fit-content;
+            user-select: none;
+        }
+
+        .anos-texto h3 {
+            margin-bottom: 6px;
+        }
+
+        .anos-texto p {
+            font-size: clamp(14px, 1.8vw, 16px);
+        }
+
+        /* DESCOBERTAS — CARDS COM NÚMERO */
+        .descobertas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        @media (max-width: 480px) {
+            .descobertas-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .descoberta-card {
+            background: var(--branco);
+            border: 1px solid var(--cinza-borda);
+            border-radius: 12px;
+            padding: 24px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .descoberta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--destaque);
+        }
+
+        .descoberta-num {
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--destaque);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .descoberta-card p {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: var(--preto);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* RESULTADO APÓS DESCOBERTA */
+        .resultado-ciencia {
+            background: var(--preto);
+            border-radius: 12px;
+            padding: 32px 28px;
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .resultado-ciencia .frase {
+            font-size: clamp(16px, 2.5vw, 20px);
+            font-weight: 700;
+            color: var(--branco);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .resultado-ciencia .frase span {
+            color: var(--destaque);
+        }
+
+        .resultado-ciencia .sub-resultado {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: #888;
+        }
+
+        /* ── PROVA SOCIAL ── */
+        #prova {
+            background: var(--branco);
+            padding: 72px 0;
+        }
+
+        .ciencia-headline {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .ciencia-sub {
+            text-align: center;
+            font-size: clamp(14px, 1.8vw, 16px);
+            color: var(--cinza-texto);
+            margin-bottom: 40px;
+        }
+
+        /* GRID PRINTS — MASONRY 2 COL */
+        .grid-prints {
+            columns: 2;
+            column-gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-prints {
+                columns: 1;
+            }
+        }
+
+        .print-item {
+            break-inside: avoid;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .print-item img {
+            width: 100%;
+            display: block;
+        }
+
+        .depoimento-upload-card {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            min-height: 140px;
+            break-inside: avoid;
+            margin-bottom: 12px;
+            transition: border-color 0.2s;
+        }
+
+        .depoimento-upload-card:hover {
+            border-color: var(--destaque);
+        }
+
+        .depoimento-upload-card span {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* ── O QUE VOCÊ VAI RECEBER ── */
+        #recebe {
+            background: var(--cinza-fundo);
+            padding: 72px 0;
+        }
+
+        #recebe h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .recebe-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .recebe-lista li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--preto);
+            font-weight: 500;
+            line-height: 1.5;
+            background: var(--branco);
+            border: 1px solid var(--cinza-borda);
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .recebe-check {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .recebe-check svg {
+            color: #fff;
+        }
+
+        /* ── APP / DIFERENCIAL ── */
+        #app-destaque {
+            background: var(--preto);
+            padding: 72px 0;
+            text-align: center;
+        }
+
+        #app-destaque h2 {
+            color: var(--branco);
+            margin-bottom: 12px;
+        }
+
+        #app-destaque h2 span {
+            color: var(--destaque);
+        }
+
+        .app-sub {
+            color: #888;
+            font-size: clamp(14px, 2vw, 16px);
+            margin-bottom: 32px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .app-foto-placeholder {
+            width: 100%;
+            max-width: 480px;
+            height: 280px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 13px;
+            border: 1px solid #222;
+        }
+
+        /* ── PARA QUEM É ── */
+        #para-quem {
+            background: var(--cinza-fundo);
+            padding: 72px 0;
+            text-align: center;
+        }
+
+        #para-quem h2 {
+            margin-bottom: 32px;
+        }
+
+        .para-quem-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            background: var(--branco);
+            border: 1px solid var(--cinza-borda);
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-size: clamp(13px, 1.8vw, 15px);
+            font-weight: 600;
+            color: var(--preto);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--destaque);
+            background: #fff5f5;
+        }
+
+        .para-quem-final {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--cinza-texto);
+            font-style: italic;
+            margin-top: 16px;
+        }
+
+        /* ── OFERTA ── */
+        #oferta {
+            background: var(--branco);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .oferta-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .oferta-logo-placeholder {
+            height: 40px;
+            width: 160px;
+            background: var(--cinza-card);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #aaa;
+            font-weight: 700;
+        }
+
+        .oferta-mais {
+            font-size: 28px;
+            font-weight: 300;
+            color: var(--cinza-texto);
+        }
+
+        .preco-label {
+            font-size: clamp(14px, 2vw, 16px);
+            color: var(--cinza-texto);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+        }
+
+        .preco-parcelado {
+            font-size: clamp(44px, 10vw, 80px);
+            font-weight: 900;
+            color: var(--preto);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .preco-avista {
+            font-size: clamp(15px, 2vw, 18px);
+            color: var(--cinza-texto);
+            margin-bottom: 36px;
+        }
+
+        .selos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 24px 0 32px;
+        }
+
+        .selo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--cinza-texto);
+        }
+
+        .selo svg {
+            color: var(--destaque);
+        }
+
+        .pagamentos {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .pagamento-badge {
+            background: var(--cinza-fundo);
+            border: 1px solid var(--cinza-borda);
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--cinza-texto);
+            letter-spacing: 0.06em;
+        }
+
+        /* ── GARANTIA ── */
+        #garantia {
+            background: var(--cinza-fundo);
+            padding: 64px 0;
+            text-align: center;
+        }
+
+        .garantia-box {
+            background: var(--branco);
+            border: 2px solid var(--cinza-borda);
+            border-radius: 16px;
+            padding: 40px 32px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .garantia-badge {
+            width: 72px;
+            height: 72px;
+            background: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .garantia-dias {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 900;
+            color: var(--preto);
+            margin-bottom: 8px;
+        }
+
+        .garantia-box h3 {
+            margin-bottom: 12px;
+        }
+
+        .garantia-box p {
+            font-size: clamp(13px, 1.8vw, 15px);
+            line-height: 1.75;
+        }
+
+        /* ── FAQ ── */
+        #faq {
+            background: var(--branco);
+            padding: 72px 0;
+        }
+
+        #faq h2 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--cinza-borda);
+            padding: 20px 0;
+        }
+
+        .faq-pergunta {
+            font-size: clamp(14px, 2vw, 16px);
+            font-weight: 700;
+            color: var(--preto);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .faq-pergunta::after {
+            content: '+';
+            color: var(--destaque);
+            font-size: 22px;
+            font-weight: 300;
+            line-height: 1;
+            min-width: 16px;
+        }
+
+        .faq-pergunta.aberta::after {
+            content: '−';
+        }
+
+        .faq-resposta {
+            font-size: clamp(13px, 1.8vw, 15px);
+            color: var(--cinza-texto);
+            line-height: 1.75;
+            display: none;
+            padding-top: 12px;
+        }
+
+        .faq-resposta.visivel {
+            display: block;
+        }
+
+        /* ── RODAPÉ ── */
+        footer {
+            background: var(--preto);
+            color: #555;
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #888;
+        }
+
+        /* ── ANIMAÇÕES ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: 0.15s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.3s;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGO -->
+    <div id="logo-bar">
+        <div class="logo-texto">{{NOME_PRODUTO_LOGO}}<span>{{NOME_PRODUTO_LOGO_DESTAQUE}}</span></div>
+    </div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- HERO + VSL                        -->
+    <!-- ══════════════════════════════════ -->
+    <section id="hero">
+        <div class="container">
+            <h1 class="fade-up">{{HEADLINE_PRINCIPAL}}</h1>
+            <p class="sub fade-up delay-1">{{SUBHEADLINE}}</p>
+            <div class="fade-up delay-2">
+                <a href="#oferta" class="btn-cta grande">{{TEXTO_CTA}}</a>
+            </div>
+
+            <!-- VSL 16:9 -->
+            <div class="vsl-container hero-video-container reveal">
+                <div class="vsl-placeholder" id="vsl-placeholder"
+                    onclick="document.getElementById('vsl-input').click()">
+                    <div class="play-icon">
+                        <svg width="24" height="24" fill="white" viewBox="0 0 24 24">
+                            <polygon points="6,4 20,12 6,20" />
+                        </svg>
+                    </div>
+                    <span>Cole URL do YouTube ou faça upload do vídeo</span>
+                    <span style="font-size:11px;opacity:0.5;">16:9 recomendado</span>
+                </div>
+                <input type="file" id="vsl-input" accept="video/*" style="display:none">
+            </div>
+
+            <div style="margin-top:32px;" class="fade-up delay-2">
+                <a href="#oferta" class="btn-cta">{{TEXTO_CTA}}</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- DOR — MÉTRICAS NEGATIVAS          -->
+    <!-- ══════════════════════════════════ -->
+    <section id="dor">
+        <div class="container">
+            <h2 class="reveal" style="text-align:center;margin-bottom:16px;">{{HEADLINE_DOR}}</h2>
+            <p class="intro-dor reveal">{{INTRO_DOR}}</p>
+
+            <!-- Cards de métricas negativas -->
+            <div class="metricas-negativas reveal">
+                <div class="metrica-card">
+                    <span class="metrica-valor">{{METRICA_NEGATIVA_1_VALOR}}</span>
+                    <span class="metrica-seta">↓</span>
+                    <span class="metrica-label">{{METRICA_NEGATIVA_1_LABEL}}</span>
+                </div>
+                <div class="metrica-card">
+                    <span class="metrica-valor">{{METRICA_NEGATIVA_2_VALOR}}</span>
+                    <span class="metrica-seta">↓</span>
+                    <span class="metrica-label">{{METRICA_NEGATIVA_2_LABEL}}</span>
+                </div>
+            </div>
+
+            <div class="foto-placeholder reveal">Foto sua (expressão frustrada / situação difícil)</div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- TRAVAMENTO                        -->
+    <!-- ══════════════════════════════════ -->
+    <section id="travamento">
+        <div class="container">
+            <h2 class="reveal" style="margin-bottom:28px;">{{HEADLINE_TRAVAMENTO}}</h2>
+            <div class="travamento-box reveal">
+                <p>{{TEXTO_TRAVAMENTO}}</p>
+            </div>
+            <div class="foto-placeholder reveal">Foto sua (trabalhando / produzindo)</div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- HISTÓRIA + DESCOBERTAS            -->
+    <!-- ══════════════════════════════════ -->
+    <section id="historia">
+        <div class="container">
+            <div class="historia-anos reveal">
+                <span class="anos-numero">{{ANOS_NUMERO}}</span>
+                <div class="anos-texto">
+                    <h3>{{HEADLINE_HISTORIA}}</h3>
+                    <p>{{TEXTO_HISTORIA}}</p>
+                </div>
+            </div>
+
+            <p style="font-size:clamp(17px,2.5vw,20px);font-weight:800;color:var(--preto);margin-bottom:8px;"
+                class="reveal">
+                {{VIRADA_FRASE}}
+            </p>
+            <p style="font-size:clamp(15px,2vw,17px);font-weight:700;color:var(--preto);margin-bottom:28px;"
+                class="reveal">
+                {{VIRADA_CONTEXTO}}
+            </p>
+
+            <!-- Descobertas em cards -->
+            <div class="descobertas-grid reveal">
+                <div class="descoberta-card">
+                    <span class="descoberta-num">01</span>
+                    <p>{{DESCOBERTA_1}}</p>
+                </div>
+                <div class="descoberta-card">
+                    <span class="descoberta-num">02</span>
+                    <p>{{DESCOBERTA_2}}</p>
+                </div>
+                <div class="descoberta-card">
+                    <span class="descoberta-num">03</span>
+                    <p>{{DESCOBERTA_3}}</p>
+                </div>
+                <div class="descoberta-card">
+                    <span class="descoberta-num">04</span>
+                    <p>{{DESCOBERTA_4}}</p>
+                </div>
+            </div>
+
+            <!-- Resultado após descoberta -->
+            <div class="resultado-ciencia reveal">
+                <p class="frase">{{RESULTADO_FRASE_1}} <span>{{RESULTADO_DESTAQUE}}</span> {{RESULTADO_FRASE_2}}</p>
+                <p class="sub-resultado">{{RESULTADO_SUB}}</p>
+            </div>
+
+            <div style="text-align:center;margin-top:32px;" class="reveal">
+                <a href="#oferta" class="btn-cta">{{TEXTO_CTA}}</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- PROVA SOCIAL                      -->
+    <!-- ══════════════════════════════════ -->
+    <section id="prova">
+        <div class="container">
+            <h2 class="ciencia-headline reveal">{{HEADLINE_PROVA}}</h2>
+            <p class="ciencia-sub reveal">{{SUB_PROVA}}</p>
+
+            <div class="grid-prints reveal depoimentos-grid" id="depoimentos-grid">
+                <div class="depoimento-upload-card" onclick="document.getElementById('dep-upload').click()">
+                    <svg width="28" height="28" fill="none" stroke="#bbb" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path
+                            d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.338-2.32 5.75 5.75 0 011.863 11.095H6.75z" />
+                    </svg>
+                    <span>Adicionar prints de depoimentos</span>
+                </div>
+                <input type="file" id="dep-upload" accept="image/*" multiple style="display:none">
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- O QUE VOCÊ VAI RECEBER            -->
+    <!-- ══════════════════════════════════ -->
+    <section id="recebe">
+        <div class="container">
+            <h2 class="reveal">{{HEADLINE_RECEBE}}</h2>
+            <ul class="recebe-lista reveal">
+                <li>
+                    <div class="recebe-check"><svg width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="3" viewBox="0 0 24 24">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg></div>
+                    {{RECEBE_1}}
+                </li>
+                <li>
+                    <div class="recebe-check"><svg width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="3" viewBox="0 0 24 24">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg></div>
+                    {{RECEBE_2}}
+                </li>
+                <li>
+                    <div class="recebe-check"><svg width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="3" viewBox="0 0 24 24">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg></div>
+                    {{RECEBE_3}}
+                </li>
+                <li>
+                    <div class="recebe-check"><svg width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="3" viewBox="0 0 24 24">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg></div>
+                    {{RECEBE_4}}
+                </li>
+                <li>
+                    <div class="recebe-check"><svg width="12" height="12" fill="none" stroke="currentColor"
+                            stroke-width="3" viewBox="0 0 24 24">
+                            <path d="M5 13l4 4L19 7" />
+                        </svg></div>
+                    {{RECEBE_5}}
+                </li>
+            </ul>
+            <div style="text-align:center;margin-top:40px;" class="reveal">
+                <a href="#oferta" class="btn-cta">{{TEXTO_CTA}}</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- APP / DIFERENCIAL                 -->
+    <!-- ══════════════════════════════════ -->
+    <section id="app-destaque">
+        <div class="container">
+            <h2 class="reveal">{{HEADLINE_APP}} <span>{{HEADLINE_APP_DESTAQUE}}</span></h2>
+            <p class="app-sub reveal">{{TEXTO_APP}}</p>
+            <div class="app-foto-placeholder reveal">Screenshot / mockup do app ou ferramenta</div>
+        </div>
+    </section>
+
+    <div class="divisor" style="background:#1a1a1a;"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- PARA QUEM É                       -->
+    <!-- ══════════════════════════════════ -->
+    <section id="para-quem">
+        <div class="container">
+            <h2 class="reveal">{{HEADLINE_PARA_QUEM}}</h2>
+            <div class="para-quem-tags reveal">
+                <span class="tag">{{PUBLICO_1}}</span>
+                <span class="tag">{{PUBLICO_2}}</span>
+                <span class="tag">{{PUBLICO_3}}</span>
+                <span class="tag">{{PUBLICO_4}}</span>
+                <span class="tag">{{PUBLICO_5}}</span>
+                <span class="tag">{{PUBLICO_6}}</span>
+                <span class="tag">{{PUBLICO_7}}</span>
+            </div>
+            <p class="para-quem-final reveal">{{PARA_QUEM_FINAL}}</p>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- OFERTA                            -->
+    <!-- ══════════════════════════════════ -->
+    <section id="oferta">
+        <div class="container">
+            <!-- Logos produto + bônus -->
+            <div class="oferta-logos reveal">
+                <div class="oferta-logo-placeholder">Logo produto</div>
+                <span class="oferta-mais">+</span>
+                <div class="oferta-logo-placeholder">Logo bônus/app</div>
+            </div>
+
+            <p class="preco-label reveal">Por apenas 12x de</p>
+            <div class="preco-parcelado reveal">{{PRECO_PARCELA}}</div>
+            <p class="preco-avista reveal">ou R$ {{PRECO_AVISTA}} / {{PERIODO_ACESSO}}</p>
+
+            <div class="selos reveal">
+                <div class="selo">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Acesso imediato
+                </div>
+                <div class="selo">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                    </svg>
+                    Compra 100% segura
+                </div>
+                <div class="selo">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {{TIPO_ACESSO}}
+                </div>
+            </div>
+
+            <a href="{{LINK_CHECKOUT}}" class="btn-cta grande reveal"
+                style="display:block;max-width:440px;margin:0 auto 20px;">
+                {{TEXTO_CTA}}
+            </a>
+
+            <div class="pagamentos reveal">
+                <span class="pagamento-badge">VISA</span>
+                <span class="pagamento-badge">MASTER</span>
+                <span class="pagamento-badge">PIX</span>
+                <span class="pagamento-badge">BOLETO</span>
+                <span class="pagamento-badge">ELO</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- GARANTIA                          -->
+    <!-- ══════════════════════════════════ -->
+    <section id="garantia">
+        <div class="container">
+            <div class="garantia-box reveal">
+                <div class="garantia-badge">{{GARANTIA_DIAS}}</div>
+                <div class="garantia-dias">{{GARANTIA_DIAS}} dias</div>
+                <h3 style="margin-bottom:12px;">{{HEADLINE_GARANTIA}}</h3>
+                <p>{{TEXTO_GARANTIA}}</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor"></div>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- FAQ                               -->
+    <!-- ══════════════════════════════════ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="reveal">Perguntas <strong>frequentes</strong></h2>
+            <div class="faq-item reveal">
+                <div class="faq-pergunta">{{FAQ_P_1}}</div>
+                <div class="faq-resposta">{{FAQ_R_1}}</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-pergunta">{{FAQ_P_2}}</div>
+                <div class="faq-resposta">{{FAQ_R_2}}</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-pergunta">{{FAQ_P_3}}</div>
+                <div class="faq-resposta">{{FAQ_R_3}}</div>
+            </div>
+            <div class="faq-item reveal">
+                <div class="faq-pergunta">{{FAQ_P_4}}</div>
+                <div class="faq-resposta">{{FAQ_R_4}}</div>
+            </div>
+
+            <div style="text-align:center;margin-top:48px;" class="reveal">
+                <a href="{{LINK_CHECKOUT}}" class="btn-cta">{{TEXTO_CTA}}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p><strong>{{NOME_CRIADOR}} {{ANO}}</strong> | Todos os Direitos Reservados</p>
+        <p>{{NOME_EMPRESA}} — CNPJ: {{CNPJ}}</p>
+    </footer>
+
+    <script>
+        // Reveal on scroll
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target) } })
+        }, { threshold: 0.1 })
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el))
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-pergunta').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const resp = btn.nextElementSibling
+                const aberta = btn.classList.contains('aberta')
+                document.querySelectorAll('.faq-pergunta').forEach(b => {
+                    b.classList.remove('aberta')
+                    b.nextElementSibling.classList.remove('visivel')
+                })
+                if (!aberta) { btn.classList.add('aberta'); resp.classList.add('visivel') }
+            })
+        })
+
+        // Upload depoimentos
+        document.getElementById('dep-upload').addEventListener('change', function () {
+            const grid = document.getElementById('depoimentos-grid')
+            const card = grid.querySelector('.depoimento-upload-card')
+            Array.from(this.files).forEach(file => {
+                const url = URL.createObjectURL(file)
+                const div = document.createElement('div')
+                div.className = 'print-item'
+                div.innerHTML = `<img src="${url}" alt="Depoimento">`
+                grid.insertBefore(div, card)
+            })
+        })
+
+        // Upload VSL
+        document.getElementById('vsl-input').addEventListener('change', function () {
+            const file = this.files[0]; if (!file) return
+            const url = URL.createObjectURL(file)
+            const container = this.closest('.vsl-container')
+            container.innerHTML = `<video controls style="width:100%;height:100%;"><source src="${url}" type="${file.type}"></video>`
+        })
+    </script>
+</body>
+
+</html>
